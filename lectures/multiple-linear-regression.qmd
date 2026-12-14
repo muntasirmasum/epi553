@@ -942,7 +942,7 @@ In this lab, you will build and interpret multiple linear regression models usin
 
 The template has the YAML header, the setup code below, and every task heading. Save it as `LastName_FirstName_MLR_Lab.qmd`.
 
-**Submission:** render your file and upload the `.qmd` and the HTML to Brightspace by the end of class (see [Submitting your work](../resources/submitting-your-work.qmd)).
+**Submission:** render your file and upload the `.qmd` and the HTML to Brightspace by Sunday at 11:59 PM, unless the course schedule in the syllabus gives another date (see [Submitting your work](../resources/submitting-your-work.qmd)).
 
 ### Data for the Lab
 

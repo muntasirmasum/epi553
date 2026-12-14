@@ -30,7 +30,7 @@ Do Part B in your own `.qmd` file. The template has the YAML header, the data co
 [Download the Lab 3 template (.qmd)](templates/template-lab-03-correlation.qmd){.btn .btn-sm .btn-outline-primary download="lab-03-correlation.qmd"}
 :::
 
-**Submission:** Render your Part B file and upload both the `.qmd` and the HTML file to Brightspace by the end of class (see [Submitting your work](../resources/submitting-your-work.qmd)).
+**Submission:** Render your Part B file and upload both the `.qmd` and the HTML file to Brightspace by Sunday at 11:59 PM, unless the course schedule in the syllabus gives another date (see [Submitting your work](../resources/submitting-your-work.qmd)).
 
 ```{r}
 #| label: load-packages
