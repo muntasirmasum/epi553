@@ -13,7 +13,7 @@ These notes cover the regression toolkit that epidemiologists use every day: ana
 
 Each lecture lives on its own page and keeps the same address from one semester to the next, so a link you save today will still work later. Start from the [list of lectures](lectures/index.qmd), or use the search box at the top of any page.
 
-On every lecture page you will find learning objectives, the code that loads that lecture's data, and all the R code for the analysis. Lectures that use the Behavioral Risk Factor Surveillance System load it with the [brfssdata](https://muntasirmasum.github.io/brfssdata/) R package, so there are no data files to download: run the code and you get the same sample used in class. Code blocks have a copy button in the top right corner. Equations, tables, and figures appear where the lecture discusses them, and figures enlarge when you click them. The toggle switch at the top of the page changes between light and dark reading modes.
+On every lecture page you will find learning objectives, the code that loads that lecture's data, and all the R code for the analysis. Lectures that use the Behavioral Risk Factor Surveillance System load it with the [brfssdata](https://muntasirmasum.github.io/brfssdata/) R package, so there are no data files to download: run the code and you get the same sample used in class. Code blocks have a copy button in the top right corner. The Hide code button at the top of a lecture folds all of its code at once. Equations, tables, and figures appear where the lecture discusses them, and figures enlarge when you click them. The toggle switch at the top of the page changes between light and dark reading modes.
 
 ## Course logistics
 

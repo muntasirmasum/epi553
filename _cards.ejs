@@ -3,7 +3,7 @@
 <% for (const item of items) {
      const kind = item.kind || "";
      const num = (typeof item.order === "number" && kind !== "Resource")
-       ? String(item.order).padStart(2, "0") : "";
+       ? String(item.order) : "";
      const label = [kind, num].filter(Boolean).join(" ");
 %>
   <li <%= metadataAttrs(item) %>>

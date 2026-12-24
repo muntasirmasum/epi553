@@ -9,7 +9,7 @@ Source for <https://epi553.muntasirmasum.com>, the lecture notes and R labs for 
    `QUARTO_R=<home>/.uvr/r-versions/4.6.1/bin/R`.
 3. Preview with `quarto preview`; publish with `quarto publish gh-pages`.
 
-`execute: freeze: auto` stores computed results in `_freeze/`, so a lecture reruns only when its source changes. Commit `_freeze/`.
+`execute: freeze: auto` stores computed results in `_freeze/`, so a lecture reruns only when its source changes. Commit `_freeze/`. This applies to `quarto render` for the whole site; rendering a single file always reruns its code.
 
 ## Data
 
@@ -24,7 +24,9 @@ BRFSS lectures load the survey with the [brfssdata](https://muntasirmasum.github
 
 ## Theme
 
-`_extensions/muntasirmasum/course/` holds the shared look (brand colors and fonts from muntasirmasum.com, light and dark modes) and `a11y.html`, which patches Quarto output for keyboard and screen-reader users. Copy this folder to start another course site.
+`_extensions/muntasirmasum/course/` holds the shared look (brand colors and fonts from muntasirmasum.com, light and dark modes), `title-metadata.html`, the compact page header (lecture number, unit, author, date), and `a11y.html`, which patches Quarto output for keyboard and screen-reader users, marks the current section in the top menu, and runs the Hide code button. Copy this folder to start another course site.
+
+Every page uses Quarto's narrower text column through `body-classes: slimcontent` in each folder's `_metadata.yml`. Lecture numbers in the page header come from `order`; the numbers in the sidebar count the lectures in `order`.
 
 ## License
 

@@ -1,0 +1,12 @@
+$-- Replaces Quarto's author, affiliation, and date grid with one compact line.
+$-- Lecture number and unit come from `order`, `numbered`, and `unit`.
+$if(by-author)$
+<div class="mm-page-meta">
+  <p>
+    $if(unit)$$if(numbered)$$kind$ $order$, $endif$$unit$ · $endif$
+    $for(by-author)$$_title-meta-author.html()$$for(by-author.affiliations)$, $it.name$$endfor$$sep$; $endfor$
+    $if(date-modified)$<span class="date-modified">Updated $date-modified$</span>$endif$
+  </p>
+  <button type="button" class="mm-code-toggle" hidden>Hide code</button>
+</div>
+$endif$

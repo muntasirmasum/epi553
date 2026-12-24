@@ -1,8 +1,10 @@
 <script>
-/* Accessibility fixes shared by all course sites.
+/* Fixes and small tools shared by all course sites.
    1. Collapsible callout headers become keyboard-operable buttons.
    2. Markdown tables get a horizontal scroll wrapper on narrow screens.
-   3. Any output that scrolls horizontally becomes reachable by keyboard. */
+   3. Any output that scrolls horizontally becomes reachable by keyboard.
+   4. The top menu marks the section you are in (Quarto marks Home everywhere).
+   5. The "Hide code" button folds or opens every code block on the page. */
 (function () {
   function fixCalloutHeaders() {
     document.querySelectorAll('.callout-header[data-bs-toggle="collapse"]').forEach(function (h) {
@@ -30,6 +32,63 @@
     });
   }
 
+  function markNavbar() {
+    function path(href) {
+      return new URL(href, location.href).pathname.replace(/index\.html$/, "");
+    }
+    var brand = document.querySelector(".navbar-brand[href]");
+    var home = brand ? path(brand.href) : "/";
+    var here = path(location.href);
+    document.querySelectorAll(".navbar-nav .nav-link[href]").forEach(function (a) {
+      a.classList.remove("active");
+      a.removeAttribute("aria-current");
+      if (new URL(a.href, location.href).origin !== location.origin) return;
+      var target = path(a.href);
+      var isPage = here === target;
+      var inSection = target !== home && target.endsWith("/") && here.startsWith(target);
+      if (isPage || inSection) {
+        a.classList.add("active");
+        a.setAttribute("aria-current", isPage ? "page" : "true");
+      }
+    });
+  }
+
+  function setUpCodeToggle() {
+    var KEY = "mm-code-hidden";
+    var button = document.querySelector(".mm-code-toggle");
+    var blocks = document.querySelectorAll("details.code-fold");
+    if (!button || !blocks.length) return;
+
+    // Storage can be blocked (private windows); the button still works then.
+    function recall() {
+      try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+    }
+    function remember(hidden) {
+      try {
+        if (hidden) localStorage.setItem(KEY, "1");
+        else localStorage.removeItem(KEY);
+      } catch (e) {}
+    }
+    var hidden = false;
+    function set(hide) {
+      hidden = hide;
+      blocks.forEach(function (d) { d.open = !hide; });
+      button.textContent = hide ? "Show code" : "Hide code";
+    }
+
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      set(!hidden);
+      remember(hidden);
+    });
+    // Without a saved choice, blocks keep the state the lecture gave them.
+    if (recall()) {
+      set(true);
+      var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) target.scrollIntoView({ behavior: "instant" });
+    }
+  }
+
   var SCROLLERS = ".cell-output-display, .cell-output pre, div.sourceCode, .mm-table-scroll, mjx-container[display='true']";
 
   function markScrollable() {
@@ -46,6 +105,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    markNavbar();
+    setUpCodeToggle();
     fixCalloutHeaders();
     wrapTables();
   });

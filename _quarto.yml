@@ -75,13 +75,17 @@ format:
       dark: [brand, _extensions/muntasirmasum/course/course.scss, _extensions/muntasirmasum/course/course-dark.scss]
     respect-user-color-scheme: true
     include-after-body: _extensions/muntasirmasum/course/a11y.html
+    template-partials:
+      - _extensions/muntasirmasum/course/title-metadata.html
+    title-block-categories: false
+    tbl-colwidths: false
     toc: true
     toc-depth: 3
     toc-title: "On this page"
     number-sections: false
     code-copy: true
     code-fold: show
-    code-summary: "Show the code"
+    code-summary: "Code"
     code-link: true
     code-overflow: wrap
     highlight-style: a11y
