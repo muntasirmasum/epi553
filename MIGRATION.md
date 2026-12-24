@@ -100,9 +100,13 @@ TA lab solutions (`*_Lab_Solution_TA.*`), anything in `Final Paper/` (student wo
 
 ## Other to-dos
 
+- **Batch 4 (Lectures 16 to 18).** Convert with the steps above, and follow the December 2026 display fixes: put interactive plot titles in `fig-cap` (phones cut off titles inside the plot), add `#| fig-show: hold` to chunks that end with `par(mfrow = c(1, 1))`, caption every figure, and give each callout its own title.
 - **Your website (after Batch 4).** The EPI 553 card on muntasirmasum.com's teaching page now leads with the course site (November 12, 2026) and keeps a secondary "Remaining lectures on RPubs" button. Once lectures 06 to 18 are published, remove that button and the paragraph's last sentence ("The course site holds the lectures moved so far; the rest are still on RPubs."). Work in `Summer 2026/academic-website/design-port`, `teaching.html` lines 79 to 84; pushing to `main` redeploys on Vercel.
 - **Brightspace.** Point the Spring 2027 course shell to the new lecture addresses.
-- **TA lab solutions.** Regenerate these from the new pages before the labs are used:
+- **Lab pages (checked December 23, 2026).** All 14 student templates render, and the lecture-lab templates match their lectures. Still to do:
+  - Add the "Sunday at 11:59 PM" submission line (wording in `lectures/dummy-variables.qmd`) to Lab 1, Statistical Modeling, and Simple Linear Regression.
+  - Diagnostics, Part 3 (take-home lab): decide whether students submit it, then add submission instructions.
+- **TA lab solutions (not started as of December 23, 2026).** Seven need a new solution: Lab 1, Lab 2, Statistical Modeling, Simple Linear Regression, Logistic Regression Parts 1 and 2, and Polytomous. Three need a small update: Multiple Linear Regression, Dummy Variables, and Tests of Hypotheses. No change is noted for Lab 3, Confounding, Model Selection, or Diagnostics. Regenerate these from the new pages before the labs are used:
   - Simple Linear Regression: the lab now uses the lecture's 3,000 adults, and the published version's conclusion was wrong (see below).
   - Lab 1 (adults only now) and Lab 2 (Part A drops underweight adults; Part B uses the 2009-2010 cycle only).
   - The Statistical Modeling lab (the BRFSS 2023 sample was redefined).
