@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-92e54ac17a5b2c2e27cbf56b942ca88b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-90974e60fd2b9c5c44b90bc955f920d8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-ca51b1776d8cf6a4fc11798e35f7eea2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-90974e60fd2b9c5c44b90bc955f920d8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c3b3b6b3c77593a9d76b1b4f8bae1875.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e765500ab8020280376abda7b9a143f7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c3b3b6b3c77593a9d76b1b4f8bae1875.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
@@ -626,7 +626,7 @@ window.Quarto = {
   <p>
     Lecture 9, Linear regression · 
     <a href="https://muntasirmasum.com">Muntasir Masum</a> <a href="https://orcid.org/0000-0002-4210-2844" class="quarto-title-author-orcid" aria-label="ORCID profile for Muntasir Masum"> <img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a>, University at Albany, SUNY
-    <span class="date-modified">Updated December 14, 2026</span>
+    <span class="date-modified">Updated December 23, 2026</span>
   </p>
   <button type="button" class="mm-code-toggle" hidden="">Hide code</button>
 </div>
@@ -1414,7 +1414,7 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Note</span>Interaction model vs.&nbsp;stratified analysis
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1734,7 +1734,7 @@ Note
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Note</span>Reading the plot
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1784,7 +1784,7 @@ Note
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Important
+<span class="screen-reader-only">Important</span>The 10% rule is a convention
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -2516,7 +2516,7 @@ Percent change in sleep coefficient when adding age: 16.7 %</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>R version 4.6.1 (2026-06-24)
 Platform: aarch64-apple-darwin23
-Running under: macOS Golden Gate 27.2.1
+Running under: macOS Golden Gate 27.3.1
 
 Matrix products: default
 BLAS:   ~/.uvr/r-versions/4.6.1/lib/libRblas.0.dylib 
@@ -2540,20 +2540,20 @@ other attached packages:
 loaded via a namespace (and not attached):
  [1] gtable_0.3.6       xfun_0.62          htmlwidgets_1.6.4  insight_1.7.0     
  [5] lattice_0.23-1     tzdb_0.5.0         vctrs_0.7.3        tools_4.6.1       
- [9] generics_0.1.4     datawizard_1.5.0   curl_8.1.0         pkgconfig_2.0.3   
-[13] Matrix_1.7-6       RColorBrewer_1.1-3 S7_0.2.2           lifecycle_1.0.5   
-[17] compiler_4.6.1     farver_2.1.2       textshaping_1.0.5  janitor_2.2.1     
-[21] mitools_2.7        survey_4.5         snakecase_0.11.1   htmltools_0.5.9   
-[25] yaml_2.3.12        pillar_1.11.1      nlme_3.1-172       sjlabelled_1.2.0  
-[29] tidyselect_1.2.1   digest_0.6.39      stringi_1.8.9      duckdb_2.0.0      
-[33] labeling_0.4.3     splines_4.6.1      fastmap_1.2.0      grid_4.6.1        
-[37] cli_3.6.6          magrittr_2.0.5     cards_0.9.0        survival_3.8-12   
-[41] withr_3.0.3        scales_1.4.0       backports_1.5.1    timechange_0.4.0  
-[45] rmarkdown_2.32     otel_0.3.0         gridExtra_2.3.1    srvyr_1.3.1       
-[49] hms_1.1.4          evaluate_1.0.5     haven_2.5.5        viridisLite_0.4.3 
-[53] mgcv_1.9-5         rlang_1.3.0        Rcpp_1.1.2         glue_1.8.1        
-[57] DBI_1.3.0          xml2_1.6.0         svglite_2.2.2      rstudioapi_0.19.0 
-[61] jsonlite_2.0.0     R6_2.6.1           systemfonts_1.3.2 </code></pre>
+ [9] generics_0.1.4     datawizard_1.5.0   pkgconfig_2.0.3    Matrix_1.7-6      
+[13] RColorBrewer_1.1-3 S7_0.2.2           lifecycle_1.0.5    compiler_4.6.1    
+[17] farver_2.1.2       textshaping_1.0.5  janitor_2.2.1      mitools_2.7       
+[21] survey_4.5         snakecase_0.11.1   htmltools_0.5.9    yaml_2.3.12       
+[25] pillar_1.11.1      nlme_3.1-172       sjlabelled_1.2.0   tidyselect_1.2.1  
+[29] digest_0.6.39      stringi_1.8.9      duckdb_2.0.0       labeling_0.4.3    
+[33] splines_4.6.1      fastmap_1.2.0      grid_4.6.1         cli_3.6.6         
+[37] magrittr_2.0.5     cards_0.9.0        survival_3.8-12    withr_3.0.3       
+[41] scales_1.4.0       backports_1.5.1    timechange_0.4.0   rmarkdown_2.32    
+[45] otel_0.3.0         gridExtra_2.3.1    srvyr_1.3.1        hms_1.1.4         
+[49] evaluate_1.0.5     haven_2.5.5        viridisLite_0.4.3  mgcv_1.9-5        
+[53] rlang_1.3.0        Rcpp_1.1.2         glue_1.8.1         DBI_1.3.0         
+[57] xml2_1.6.0         svglite_2.2.2      rstudioapi_0.19.0  jsonlite_2.0.0    
+[61] R6_2.6.1           systemfonts_1.3.2 </code></pre>
 </div>
 </div>
 </div>

@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-92e54ac17a5b2c2e27cbf56b942ca88b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-90974e60fd2b9c5c44b90bc955f920d8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-ca51b1776d8cf6a4fc11798e35f7eea2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-90974e60fd2b9c5c44b90bc955f920d8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c3b3b6b3c77593a9d76b1b4f8bae1875.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e765500ab8020280376abda7b9a143f7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c3b3b6b3c77593a9d76b1b4f8bae1875.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
@@ -645,7 +645,7 @@ window.Quarto = {
   <p>
     Lecture 14, Logistic regression · 
     <a href="https://muntasirmasum.com">Muntasir Masum</a> <a href="https://orcid.org/0000-0002-4210-2844" class="quarto-title-author-orcid" aria-label="ORCID profile for Muntasir Masum"> <img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a>, University at Albany, SUNY
-    <span class="date-modified">Updated December 14, 2026</span>
+    <span class="date-modified">Updated December 23, 2026</span>
   </p>
   <button type="button" class="mm-code-toggle" hidden="">Hide code</button>
 </div>
@@ -1050,9 +1050,9 @@ AIC: 8544.061 </code></pre>
 <span>       y <span class="op">=</span> <span class="st">"Predicted Probability"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="polytomous-ordinal_files/figure-html/multinom-pred-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="polytomous-ordinal_files/figure-html/multinom-pred-1.png" class="img-fluid figure-img" alt="Three-panel line chart of predicted probabilities from the multinomial model against income category 1 to 8, one panel per health category. Excellent/VG rises from about 18% to 58%. Good rises a little to about 37% at middle incomes and ends near 32%. Fair/Poor falls from about 52% to 9%." width="768"></a></p>
-</figure>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="polytomous-ordinal_files/figure-html/multinom-pred-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Predicted Probability of Each Health Category by Income"><img src="polytomous-ordinal_files/figure-html/multinom-pred-1.png" class="img-fluid figure-img" alt="Three-panel line chart of predicted probabilities from the multinomial model against income category 1 to 8, one panel per health category. Excellent/VG rises from about 18% to 58%. Good rises a little to about 37% at middle incomes and ends near 32%. Fair/Poor falls from about 52% to 9%." width="768"></a></p>
+<figcaption>Predicted Probability of Each Health Category by Income</figcaption></figure>
 </div>
 </div>
 </div>
@@ -1217,9 +1217,9 @@ AIC: 8592.762 </code></pre>
 <span>       x <span class="op">=</span> <span class="st">"Income Category"</span>, y <span class="op">=</span> <span class="st">"Predicted Probability"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="polytomous-ordinal_files/figure-html/polr-pred-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="polytomous-ordinal_files/figure-html/polr-pred-1.png" class="img-fluid figure-img" alt="Three-panel line chart of predicted probabilities from the ordinal model against income category 1 to 8. Excellent/VG rises from about 17% to 57%. Good stays near 40%, peaking at about 43% at incomes 3 and 4 and ending near 32%. Fair/Poor falls from about 44% to 11%." width="768"></a></p>
-</figure>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="polytomous-ordinal_files/figure-html/polr-pred-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Ordinal Model: Predicted Probability of Each Health Category"><img src="polytomous-ordinal_files/figure-html/polr-pred-1.png" class="img-fluid figure-img" alt="Three-panel line chart of predicted probabilities from the ordinal model against income category 1 to 8. Excellent/VG rises from about 17% to 57%. Good stays near 40%, peaking at about 43% at incomes 3 and 4 and ending near 32%. Fair/Poor falls from about 44% to 11%." width="768"></a></p>
+<figcaption>Ordinal Model: Predicted Probability of Each Health Category</figcaption></figure>
 </div>
 </div>
 </div>
@@ -1266,9 +1266,9 @@ AIC: 8592.762 </code></pre>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="polytomous-ordinal_files/figure-html/visual-po-check-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="polytomous-ordinal_files/figure-html/visual-po-check-1.png" class="img-fluid figure-img" alt="Dot-and-interval plot of log-odds coefficients from two cumulative binary models, one per cut-point (at or below Excellent/VG, red circles; at or below Good, blue triangles), for six predictors. Current smoking (about -0.75 and -0.68), female sex (about 0.10 and 0.15), and exercise (about 0.58 and 0.70) overlap across cut-points. Income (about 0.23 and 0.34) has narrow intervals that do not overlap. BMI and age are close to 0 at both cut-points." width="768"></a></p>
-</figure>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="polytomous-ordinal_files/figure-html/visual-po-check-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Visual Check: Proportional Odds Assumption"><img src="polytomous-ordinal_files/figure-html/visual-po-check-1.png" class="img-fluid figure-img" alt="Dot-and-interval plot of log-odds coefficients from two cumulative binary models, one per cut-point (at or below Excellent/VG, red circles; at or below Good, blue triangles), for six predictors. Current smoking (about -0.75 and -0.68), female sex (about 0.10 and 0.15), and exercise (about 0.58 and 0.70) overlap across cut-points. Income (about 0.23 and 0.34) has narrow intervals that do not overlap. BMI and age are close to 0 at both cut-points." width="768"></a></p>
+<figcaption>Visual Check: Proportional Odds Assumption</figcaption></figure>
 </div>
 </div>
 </div>
@@ -1696,7 +1696,7 @@ AIC: 8592.762 </code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>R version 4.6.1 (2026-06-24)
 Platform: aarch64-apple-darwin23
-Running under: macOS Golden Gate 27.2.1
+Running under: macOS Golden Gate 27.3.1
 
 Matrix products: default
 BLAS:   ~/.uvr/r-versions/4.6.1/lib/libRblas.0.dylib 
