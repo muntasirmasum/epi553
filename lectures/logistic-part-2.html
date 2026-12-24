@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="author" content="Muntasir Masum">
 <meta name="description" content="Maximum likelihood, Wald and likelihood ratio tests, interaction, goodness of fit (deviance, pseudo-R², Hosmer-Lemeshow, calibration), ROC curves and AUC, diagnostics, and reporting, using frequent mental distress in BRFSS 2020.">
@@ -78,14 +78,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e3439a48adf406c40d4e30bd1f057d94.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-77cbe4bd012c4bebbd27c2fdd81f2e32.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e3439a48adf406c40d4e30bd1f057d94.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-92e54ac17a5b2c2e27cbf56b942ca88b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-aa8007f301d693af9a761f0e32b65ba1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-92e54ac17a5b2c2e27cbf56b942ca88b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-b1be5088465bd82645b2be39a9ad7d8e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e4ce715e4ca00a5a13fa66d8f81e7f30.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-b1be5088465bd82645b2be39a9ad7d8e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-90974e60fd2b9c5c44b90bc955f920d8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-ca51b1776d8cf6a4fc11798e35f7eea2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-90974e60fd2b9c5c44b90bc955f920d8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
@@ -643,9 +643,6 @@ window.Quarto = {
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/index.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/logistic-part-2.html">Logistic Regression, Part 2</a></li></ol></nav><div class="quarto-title">
 <h1 class="title">Logistic Regression, Part 2</h1>
 <p class="subtitle lead">Test, assess, and report a multiple logistic regression model.</p>
-  <div class="quarto-categories">
-    <div class="quarto-category">Logistic regression</div>
-  </div>
   </div>
 
 <div>
@@ -654,34 +651,14 @@ window.Quarto = {
   </div>
 </div>
 
-<div class="quarto-title-meta-author">
-  <div class="quarto-title-meta-heading">Author</div>
-  <div class="quarto-title-meta-heading">Affiliation</div>
-  
-    <div class="quarto-title-meta-contents">
-    <p class="author"><a href="https://muntasirmasum.com">Muntasir Masum</a> <a href="https://orcid.org/0000-0002-4210-2844" class="quarto-title-author-orcid" aria-label="ORCID profile for Muntasir Masum"> <img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
-  </div>
-  <div class="quarto-title-meta-contents">
-        <p class="affiliation">
-            University at Albany, SUNY
-          </p>
-      </div>
-  </div>
-
-<div class="quarto-title-meta">
-
-      
-  
-    <div>
-    <div class="quarto-title-meta-heading">Modified</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 14, 2026</p>
-    </div>
-  </div>
-    
-  </div>
-  
-
+<div class="mm-page-meta">
+  <p>
+    Lecture 13, Logistic regression · 
+    <a href="https://muntasirmasum.com">Muntasir Masum</a> <a href="https://orcid.org/0000-0002-4210-2844" class="quarto-title-author-orcid" aria-label="ORCID profile for Muntasir Masum"> <img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a>, University at Albany, SUNY
+    <span class="date-modified">Updated December 14, 2026</span>
+  </p>
+  <button type="button" class="mm-code-toggle" hidden="">Hide code</button>
+</div>
 
 </header><div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -725,7 +702,7 @@ window.Quarto = {
 <p><strong>Textbook reference:</strong> Kleinbaum et al., Chapter 22 (Sections 22.4 and 22.5)</p>
 </section><section id="setup-and-data" class="level2 page-columns page-full"><h2 class="anchored" data-anchor-id="setup-and-data">Setup and Data</h2>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://muntasirmasum.github.io/brfssdata/">brfssdata</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://yihui.org/knitr/">knitr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://haozhu233.github.io/kableExtra/">kableExtra</a></span><span class="op">)</span></span>
@@ -747,7 +724,7 @@ window.Quarto = {
 <p>Install the packages this lecture adds once with <code>install.packages(c("brfssdata", "janitor", "ResourceSelection", "pROC", "performance"))</code>.</p>
 </div>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Read the ten BRFSS 2020 variables this lecture uses (CDC names;</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Read the ten BRFSS 2020 variables this lecture uses (CDC names;</span></span>
 <span><span class="co"># names that start with an underscore need quotes)</span></span>
 <span><span class="va">brfss_full</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://muntasirmasum.github.io/brfssdata/reference/read_brfss.html">read_brfss</a></span><span class="op">(</span></span>
 <span>  <span class="fl">2020</span>,</span>
@@ -759,7 +736,7 @@ window.Quarto = {
 </div>
 <p>The question about current smoking (<code>SMOKDAY2</code>) is asked only of people who have smoked at least 100 cigarettes in their life (<code>SMOKE100</code>). People who never reached 100 cigarettes are coded as former/never smokers rather than dropped.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">brfss_logistic</span> <span class="op">&lt;-</span> <span class="va">brfss_full</span> <span class="op">|&gt;</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">brfss_logistic</span> <span class="op">&lt;-</span> <span class="va">brfss_full</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
 <span>    <span class="co"># Binary outcome: frequent mental distress (&gt;= 14 days)</span></span>
 <span>    menthlth_days <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html">case_when</a></span><span class="op">(</span></span>
@@ -828,7 +805,7 @@ window.Quarto = {
 <p>Each coefficient <span class="math inline">\(\beta_j\)</span> represents the change in log-odds for a one-unit increase in <span class="math inline">\(X_j\)</span>, <strong>holding all other predictors constant</strong>. Exponentiating gives the <strong>adjusted odds ratio</strong>:</p>
 <p><span class="math display">\[\text{aOR}_j = e^{\beta_j}\]</span></p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mod_full</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mod_full</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span></span>
 <span>  <span class="va">fmd</span> <span class="op">~</span> <span class="va">exercise</span> <span class="op">+</span> <span class="va">smoker</span> <span class="op">+</span> <span class="va">age</span> <span class="op">+</span> <span class="va">sex</span> <span class="op">+</span> <span class="va">sleep_hrs</span> <span class="op">+</span> <span class="va">income_cat</span> <span class="op">+</span> <span class="va">bmi</span> <span class="op">+</span> <span class="va">physhlth_days</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">brfss_logistic</span>,</span>
 <span>  family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html">binomial</a></span><span class="op">(</span>link <span class="op">=</span> <span class="st">"logit"</span><span class="op">)</span></span>
@@ -960,7 +937,7 @@ window.Quarto = {
 </section><section id="scaling-continuous-predictors" class="level3"><h3 class="anchored" data-anchor-id="scaling-continuous-predictors">Scaling Continuous Predictors</h3>
 <p>A 1-year change in age or a 1-unit change in BMI is rarely the most clinically meaningful comparison. We can rescale to improve interpretation:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mod_scaled</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mod_scaled</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span></span>
 <span>  <span class="va">fmd</span> <span class="op">~</span> <span class="va">exercise</span> <span class="op">+</span> <span class="va">smoker</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html">I</a></span><span class="op">(</span><span class="va">age</span><span class="op">/</span><span class="fl">10</span><span class="op">)</span> <span class="op">+</span> <span class="va">sex</span> <span class="op">+</span> <span class="va">sleep_hrs</span> <span class="op">+</span></span>
 <span>        <span class="va">income_cat</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html">I</a></span><span class="op">(</span><span class="va">bmi</span><span class="op">/</span><span class="fl">5</span><span class="op">)</span> <span class="op">+</span> <span class="va">physhlth_days</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">brfss_logistic</span>,</span>
@@ -1095,7 +1072,7 @@ window.Quarto = {
 <p><span class="math display">\[z = \frac{\hat{\beta}_j}{\text{SE}(\hat{\beta}_j)} \sim N(0, 1) \text{ under } H_0: \beta_j = 0\]</span></p>
 <p>The p-value tests whether the coefficient is significantly different from zero, equivalently whether the OR is significantly different from 1.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://generics.r-lib.org/reference/tidy.html">tidy</a></span><span class="op">(</span><span class="va">mod_full</span>, conf.int <span class="op">=</span> <span class="cn">TRUE</span>, exponentiate <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://generics.r-lib.org/reference/tidy.html">tidy</a></span><span class="op">(</span><span class="va">mod_full</span>, conf.int <span class="op">=</span> <span class="cn">TRUE</span>, exponentiate <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html">across</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">estimate</span>, <span class="va">std.error</span>, <span class="va">statistic</span>, <span class="va">conf.low</span>, <span class="va">conf.high</span><span class="op">)</span>,</span>
 <span>                \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>         p.value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/format.pval.html">format.pval</a></span><span class="op">(</span><span class="va">p.value</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -1207,7 +1184,7 @@ window.Quarto = {
 <p>Under <span class="math inline">\(H_0\)</span> that the dropped predictors have no effect, LR follows a <span class="math inline">\(\chi^2\)</span> distribution with degrees of freedom equal to the number of parameters dropped.</p>
 <section id="example-test-the-joint-contribution-of-smoking-and-exercise" class="level4"><h4 class="anchored" data-anchor-id="example-test-the-joint-contribution-of-smoking-and-exercise">Example: Test the joint contribution of smoking and exercise</h4>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mod_reduced</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mod_reduced</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span></span>
 <span>  <span class="va">fmd</span> <span class="op">~</span> <span class="va">age</span> <span class="op">+</span> <span class="va">sex</span> <span class="op">+</span> <span class="va">sleep_hrs</span> <span class="op">+</span> <span class="va">income_cat</span> <span class="op">+</span> <span class="va">bmi</span> <span class="op">+</span> <span class="va">physhlth_days</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">brfss_logistic</span>,</span>
 <span>  family <span class="op">=</span> <span class="va">binomial</span></span>
@@ -1251,11 +1228,6 @@ window.Quarto = {
 <p><strong>Interpretation:</strong> The LR test gives a <span class="math inline">\(\chi^2\)</span> statistic of 15.25 on 2 degrees of freedom, one for each coefficient dropped: exercise and smoker each have two levels, so each adds one dummy variable. A small p-value means the dropped variables jointly contribute to model fit. Here p &lt; 0.001, so exercise and smoking together improve the fit significantly.</p>
 </section><section id="wald-vs.-lr-test-in-practice" class="level4"><h4 class="anchored" data-anchor-id="wald-vs.-lr-test-in-practice">Wald vs.&nbsp;LR test in practice</h4>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 28%">
-<col style="width: 39%">
-<col style="width: 32%">
-</colgroup>
 <thead><tr class="header">
 <th>Aspect</th>
 <th>Wald test</th>
@@ -1290,7 +1262,7 @@ window.Quarto = {
 <p><span class="math display">\[95\% \text{ CI for } e^{\beta_j} = \exp\left(\hat{\beta}_j \pm 1.96 \cdot \text{SE}(\hat{\beta}_j)\right)\]</span></p>
 <p>This Wald interval is what <code><a href="https://rdrr.io/r/stats/confint.html">confint.default()</a></code> returns. <code><a href="https://rdrr.io/r/stats/confint.html">confint()</a></code> and <code>tidy(..., conf.int = TRUE)</code>, used for the tables on this page, give <strong>profile-likelihood</strong> intervals instead, which do not force the interval to be symmetric on the log-odds scale. The table below uses the profile intervals.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">term_names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>exerciseYes <span class="op">=</span> <span class="st">"exercise"</span>, smokerCurrent <span class="op">=</span> <span class="st">"current smoking"</span>, age <span class="op">=</span> <span class="st">"age"</span>,</span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">term_names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>exerciseYes <span class="op">=</span> <span class="st">"exercise"</span>, smokerCurrent <span class="op">=</span> <span class="st">"current smoking"</span>, age <span class="op">=</span> <span class="st">"age"</span>,</span>
 <span>                sexFemale <span class="op">=</span> <span class="st">"female sex"</span>, sleep_hrs <span class="op">=</span> <span class="st">"sleep hours"</span>, income_cat <span class="op">=</span> <span class="st">"income"</span>,</span>
 <span>                bmi <span class="op">=</span> <span class="st">"BMI"</span>, physhlth_days <span class="op">=</span> <span class="st">"physically unhealthy days"</span><span class="op">)</span></span>
 <span></span>
@@ -1375,7 +1347,7 @@ window.Quarto = {
 <section id="forest-plot-of-adjusted-ors" class="level3"><h3 class="anchored" data-anchor-id="forest-plot-of-adjusted-ors">Forest Plot of Adjusted ORs</h3>
 <p>A forest plot is the standard way to visualize multiple ORs and their CIs:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ci_table</span> <span class="op">|&gt;</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ci_table</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">estimate</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html">reorder</a></span><span class="op">(</span><span class="va">term_names</span><span class="op">[</span><span class="va">term</span><span class="op">]</span>, <span class="va">estimate</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">1</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">3</span>, color <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">)</span> <span class="op">+</span></span>
@@ -1402,7 +1374,7 @@ window.Quarto = {
 <p>If <span class="math inline">\(\beta_3 \neq 0\)</span>, the OR for <span class="math inline">\(X_1\)</span> depends on the value of <span class="math inline">\(X_2\)</span>.</p>
 <section id="example-does-the-effect-of-exercise-differ-by-sex" class="level4"><h4 class="anchored" data-anchor-id="example-does-the-effect-of-exercise-differ-by-sex">Example: Does the effect of exercise differ by sex?</h4>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mod_interact</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mod_interact</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span></span>
 <span>  <span class="va">fmd</span> <span class="op">~</span> <span class="va">exercise</span> <span class="op">*</span> <span class="va">sex</span> <span class="op">+</span> <span class="va">age</span> <span class="op">+</span> <span class="va">smoker</span> <span class="op">+</span> <span class="va">sleep_hrs</span> <span class="op">+</span> <span class="va">income_cat</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">brfss_logistic</span>,</span>
 <span>  family <span class="op">=</span> <span class="va">binomial</span></span>
@@ -1519,7 +1491,7 @@ window.Quarto = {
 </div>
 </section><section id="testing-the-interaction" class="level4"><h4 class="anchored" data-anchor-id="testing-the-interaction">Testing the Interaction</h4>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mod_no_interact</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mod_no_interact</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span></span>
 <span>  <span class="va">fmd</span> <span class="op">~</span> <span class="va">exercise</span> <span class="op">+</span> <span class="va">sex</span> <span class="op">+</span> <span class="va">age</span> <span class="op">+</span> <span class="va">smoker</span> <span class="op">+</span> <span class="va">sleep_hrs</span> <span class="op">+</span> <span class="va">income_cat</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">brfss_logistic</span>,</span>
 <span>  family <span class="op">=</span> <span class="va">binomial</span></span>
@@ -1563,7 +1535,7 @@ window.Quarto = {
 <p><strong>Interpretation:</strong> If the p-value for the LR test is small (&lt; 0.05), the interaction is statistically significant: the effect of exercise differs by sex. If not, we can drop the interaction term and use the simpler main-effects model. Here the LR statistic is 0.96 on 1 df (p = 0.327), so there is no evidence that the association between exercise and FMD differs by sex, and the main-effects model is preferred.</p>
 </section></section><section id="visualizing-the-interaction" class="level3"><h3 class="anchored" data-anchor-id="visualizing-the-interaction">Visualizing the Interaction</h3>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://strengejacke.github.io/ggeffects/reference/ggpredict.html">ggpredict</a></span><span class="op">(</span><span class="va">mod_interact</span>, terms <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"exercise"</span>, <span class="st">"sex"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://strengejacke.github.io/ggeffects/reference/ggpredict.html">ggpredict</a></span><span class="op">(</span><span class="va">mod_interact</span>, terms <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"exercise"</span>, <span class="st">"sex"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Predicted Probability of FMD by Exercise and Sex"</span>,</span>
 <span>       x <span class="op">=</span> <span class="st">"Exercise"</span>, y <span class="op">=</span> <span class="st">"Predicted Probability of FMD"</span>,</span>
@@ -1580,7 +1552,7 @@ window.Quarto = {
 </section><section id="stratified-odds-ratios" class="level3"><h3 class="anchored" data-anchor-id="stratified-odds-ratios">Stratified Odds Ratios</h3>
 <p>When an interaction is present, we report <strong>stratum-specific</strong> odds ratios rather than a single overall OR. The interaction here was not significant, so this table only shows how the calculation works; the main-effects OR is the one to report.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Stratum-specific ORs from the interaction model</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Stratum-specific ORs from the interaction model</span></span>
 <span><span class="fu"><a href="https://strengejacke.github.io/ggeffects/reference/ggpredict.html">ggpredict</a></span><span class="op">(</span><span class="va">mod_interact</span>, terms <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"exercise"</span>, <span class="st">"sex"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span>id_cols <span class="op">=</span> <span class="va">group</span>, names_from <span class="op">=</span> <span class="va">x</span>, values_from <span class="op">=</span> <span class="va">predicted</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -1616,7 +1588,7 @@ window.Quarto = {
 <p><span class="math display">\[D = -2 \ln \hat{L}\]</span></p>
 <p>It is analogous to the residual sum of squares in linear regression: smaller is better. By itself, the deviance is hard to interpret, but <strong>differences in deviance</strong> between nested models follow a <span class="math inline">\(\chi^2\)</span> distribution and form the basis of the LR test.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://generics.r-lib.org/reference/glance.html">glance</a></span><span class="op">(</span><span class="va">mod_full</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://generics.r-lib.org/reference/glance.html">glance</a></span><span class="op">(</span><span class="va">mod_full</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">null.deviance</span>, <span class="va">df.null</span>, <span class="va">deviance</span>, <span class="va">df.residual</span>, <span class="va">AIC</span>, <span class="va">BIC</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">1</span>, caption <span class="op">=</span> <span class="st">"Model Fit Statistics"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/kableExtra/man/kable_styling.html">kable_styling</a></span><span class="op">(</span>bootstrap_options <span class="op">=</span> <span class="st">"striped"</span>, full_width <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1648,7 +1620,7 @@ window.Quarto = {
 <p><span class="math display">\[R^2_{\text{McFadden}} = 1 - \frac{\ln \hat{L}_{\text{full}}}{\ln \hat{L}_{\text{null}}}\]</span></p>
 <p>McFadden described values between 0.2 and 0.4 as an excellent fit.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">r2_mf</span> <span class="op">&lt;-</span> <span class="fu">performance</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/performance/reference/r2_mcfadden.html">r2_mcfadden</a></span><span class="op">(</span><span class="va">mod_full</span><span class="op">)</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">r2_mf</span> <span class="op">&lt;-</span> <span class="fu">performance</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/performance/reference/r2_mcfadden.html">r2_mcfadden</a></span><span class="op">(</span><span class="va">mod_full</span><span class="op">)</span></span>
 <span><span class="va">r2_mf</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># R2 for Generalized Linear Regression
@@ -1660,7 +1632,7 @@ window.Quarto = {
 </section><section id="hosmer-lemeshow-test" class="level3"><h3 class="anchored" data-anchor-id="hosmer-lemeshow-test">Hosmer-Lemeshow Test</h3>
 <p>The <strong>Hosmer-Lemeshow test</strong> assesses the agreement between predicted and observed event rates within deciles of predicted probability. A <strong>non-significant</strong> p-value means the test found no evidence of lack of fit.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">hl_test</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ResourceSelection/man/hoslem.test.html">hoslem.test</a></span><span class="op">(</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">hl_test</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ResourceSelection/man/hoslem.test.html">hoslem.test</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">brfss_logistic</span><span class="op">$</span><span class="va">fmd</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span>,</span>
 <span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html">fitted</a></span><span class="op">(</span><span class="va">mod_full</span><span class="op">)</span>,</span>
 <span>  g <span class="op">=</span> <span class="fl">10</span></span>
@@ -1678,7 +1650,7 @@ X-squared = 12.533, df = 8, p-value = 0.129</code></pre>
 <p><strong>Interpretation:</strong> A small p-value (&lt; 0.05) suggests that the model does not fit well in some regions of predicted probability. With large samples (like ours), the Hosmer-Lemeshow test can be over-powered and detect trivial misfit. Always pair it with a <strong>calibration plot</strong>. Here <span class="math inline">\(\chi^2\)</span> = 12.53 on 8 df (p = 0.129), so the test finds no evidence of lack of fit.</p>
 </section><section id="calibration-plot" class="level3"><h3 class="anchored" data-anchor-id="calibration-plot">Calibration Plot</h3>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">calib</span> <span class="op">&lt;-</span> <span class="va">brfss_logistic</span> <span class="op">|&gt;</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">calib</span> <span class="op">&lt;-</span> <span class="va">brfss_logistic</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>pred_prob <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html">fitted</a></span><span class="op">(</span><span class="va">mod_full</span><span class="op">)</span>,</span>
 <span>         obs_outcome <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">fmd</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span>,</span>
 <span>         decile <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/ntile.html">ntile</a></span><span class="op">(</span><span class="va">pred_prob</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -1740,7 +1712,7 @@ X-squared = 12.533, df = 8, p-value = 0.129</code></pre>
 </tbody>
 </table>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">roc_obj</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/pROC/man/roc.html">roc</a></span><span class="op">(</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">roc_obj</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/pROC/man/roc.html">roc</a></span><span class="op">(</span></span>
 <span>  response <span class="op">=</span> <span class="va">brfss_logistic</span><span class="op">$</span><span class="va">fmd</span>,</span>
 <span>  predictor <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html">fitted</a></span><span class="op">(</span><span class="va">mod_full</span><span class="op">)</span>,</span>
 <span>  levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"No"</span>, <span class="st">"Yes"</span><span class="op">)</span>,</span>
@@ -1767,7 +1739,7 @@ X-squared = 12.533, df = 8, p-value = 0.129</code></pre>
 <section id="linearity-in-the-logit-for-continuous-predictors" class="level3"><h3 class="anchored" data-anchor-id="linearity-in-the-logit-for-continuous-predictors">Linearity in the Logit (for continuous predictors)</h3>
 <p>For continuous predictors, logistic regression assumes a <strong>linear relationship between the predictor and the log-odds</strong>. Plotting the model’s own predicted log-odds against age cannot check this: the model is linear in age by construction. Instead, we look at the <strong>observed</strong> log-odds (empirical logits) within groups of age, and then test whether a flexible spline for age fits better than the straight line.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Observed log-odds of FMD within 10 equal-sized age groups</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Observed log-odds of FMD within 10 equal-sized age groups</span></span>
 <span><span class="va">emp_logit</span> <span class="op">&lt;-</span> <span class="va">brfss_logistic</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>age_group <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/ntile.html">ntile</a></span><span class="op">(</span><span class="va">age</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span>mean_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>, p <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">fmd</span> <span class="op">==</span> <span class="st">"Yes"</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">age_group</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -1788,7 +1760,7 @@ X-squared = 12.533, df = 8, p-value = 0.129</code></pre>
 </div>
 </div>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Adjusted check: replace the linear age term with a natural spline (3 df)</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Adjusted check: replace the linear age term with a natural spline (3 df)</span></span>
 <span><span class="va">mod_spline</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">mod_full</span>, <span class="va">.</span> <span class="op">~</span> <span class="va">.</span> <span class="op">-</span> <span class="va">age</span> <span class="op">+</span> <span class="fu">splines</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/splines/ns.html">ns</a></span><span class="op">(</span><span class="va">age</span>, df <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">lr_spline</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/anova.html">anova</a></span><span class="op">(</span><span class="va">mod_full</span>, <span class="va">mod_spline</span>, test <span class="op">=</span> <span class="st">"LRT"</span><span class="op">)</span></span>
 <span></span>
@@ -1828,7 +1800,7 @@ X-squared = 12.533, df = 8, p-value = 0.129</code></pre>
 </section><section id="influential-observations" class="level3"><h3 class="anchored" data-anchor-id="influential-observations">Influential Observations</h3>
 <p>Cook’s distance and standardized residuals from logistic regression can be examined the same way as in linear regression:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">brfss_logistic</span> <span class="op">|&gt;</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">brfss_logistic</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>cooks_d <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/influence.measures.html">cooks.distance</a></span><span class="op">(</span><span class="va">mod_full</span><span class="op">)</span>,</span>
 <span>         row_id <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/row_number.html">row_number</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">row_id</span>, y <span class="op">=</span> <span class="va">cooks_d</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -1850,7 +1822,7 @@ X-squared = 12.533, df = 8, p-value = 0.129</code></pre>
 </section><section id="multicollinearity" class="level3"><h3 class="anchored" data-anchor-id="multicollinearity">Multicollinearity</h3>
 <p>VIFs work the same way as in linear regression:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">vif_vals</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/car/man/vif.html">vif</a></span><span class="op">(</span><span class="va">mod_full</span><span class="op">)</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">vif_vals</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/car/man/vif.html">vif</a></span><span class="op">(</span><span class="va">mod_full</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">vif_vals</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -1917,7 +1889,7 @@ X-squared = 12.533, df = 8, p-value = 0.129</code></pre>
 <strong>Discrimination metric</strong> (AUC), mainly when the paper is about prediction or methods</li>
 </ol>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mod_full</span> <span class="op">|&gt;</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mod_full</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html">tbl_regression</a></span><span class="op">(</span></span>
 <span>    exponentiate <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
@@ -2094,10 +2066,6 @@ X-squared = 12.533, df = 8, p-value = 0.129</code></pre>
 </div>
 </section><section id="summary" class="level2"><h2 class="anchored" data-anchor-id="summary">Summary</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 32%">
-<col style="width: 67%">
-</colgroup>
 <thead><tr class="header">
 <th>Concept</th>
 <th>Tool / R function</th>
@@ -2241,7 +2209,7 @@ X-squared = 12.533, df = 8, p-value = 0.129</code></pre>
 </tbody>
 </table>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Load packages</span></span>
+<details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Load packages</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://muntasirmasum.github.io/brfssdata/">brfssdata</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
@@ -2412,10 +2380,12 @@ loaded via a namespace (and not attached):
 
 
 </section></section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div><a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></div></section></div></main><!-- /main --><script>
-/* Accessibility fixes shared by all course sites.
+/* Fixes and small tools shared by all course sites.
    1. Collapsible callout headers become keyboard-operable buttons.
    2. Markdown tables get a horizontal scroll wrapper on narrow screens.
-   3. Any output that scrolls horizontally becomes reachable by keyboard. */
+   3. Any output that scrolls horizontally becomes reachable by keyboard.
+   4. The top menu marks the section you are in (Quarto marks Home everywhere).
+   5. The "Hide code" button folds or opens every code block on the page. */
 (function () {
   function fixCalloutHeaders() {
     document.querySelectorAll('.callout-header[data-bs-toggle="collapse"]').forEach(function (h) {
@@ -2443,6 +2413,63 @@ loaded via a namespace (and not attached):
     });
   }
 
+  function markNavbar() {
+    function path(href) {
+      return new URL(href, location.href).pathname.replace(/index\.html$/, "");
+    }
+    var brand = document.querySelector(".navbar-brand[href]");
+    var home = brand ? path(brand.href) : "/";
+    var here = path(location.href);
+    document.querySelectorAll(".navbar-nav .nav-link[href]").forEach(function (a) {
+      a.classList.remove("active");
+      a.removeAttribute("aria-current");
+      if (new URL(a.href, location.href).origin !== location.origin) return;
+      var target = path(a.href);
+      var isPage = here === target;
+      var inSection = target !== home && target.endsWith("/") && here.startsWith(target);
+      if (isPage || inSection) {
+        a.classList.add("active");
+        a.setAttribute("aria-current", isPage ? "page" : "true");
+      }
+    });
+  }
+
+  function setUpCodeToggle() {
+    var KEY = "mm-code-hidden";
+    var button = document.querySelector(".mm-code-toggle");
+    var blocks = document.querySelectorAll("details.code-fold");
+    if (!button || !blocks.length) return;
+
+    // Storage can be blocked (private windows); the button still works then.
+    function recall() {
+      try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+    }
+    function remember(hidden) {
+      try {
+        if (hidden) localStorage.setItem(KEY, "1");
+        else localStorage.removeItem(KEY);
+      } catch (e) {}
+    }
+    var hidden = false;
+    function set(hide) {
+      hidden = hide;
+      blocks.forEach(function (d) { d.open = !hide; });
+      button.textContent = hide ? "Show code" : "Hide code";
+    }
+
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      set(!hidden);
+      remember(hidden);
+    });
+    // Without a saved choice, blocks keep the state the lecture gave them.
+    if (recall()) {
+      set(true);
+      var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) target.scrollIntoView({ behavior: "instant" });
+    }
+  }
+
   var SCROLLERS = ".cell-output-display, .cell-output pre, div.sourceCode, .mm-table-scroll, mjx-container[display='true']";
 
   function markScrollable() {
@@ -2459,6 +2486,8 @@ loaded via a namespace (and not attached):
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    markNavbar();
+    setUpCodeToggle();
     fixCalloutHeaders();
     wrapTables();
   });
