@@ -412,6 +412,8 @@ b_sex <- round(coef(mod_sex), 3)
 - **Sex: Female (`r b_sex[3]`):** Compared to males (the reference group), females report an estimated `r abs(b_sex[3])` `r more_fewer(b_sex[3])` mentally unhealthy days on average, holding age constant.
 
 ::: {.callout-note}
+## Default reference group in R
+
 Note that R automatically creates dummy variables when a factor is included in `lm()`. It uses the first level of the factor as the reference group (alphabetical order unless the levels are set, as they are here), which is why Male, the first level, is the reference here.
 :::
 
@@ -554,6 +556,8 @@ ggplot(pred_educ, aes(x = x, y = predicted, color = group, fill = group)) +
 ```
 
 ::: {.callout-note}
+## Parallel lines
+
 These are a series of **parallel lines**, one for each education level. The slope for age is the same across all groups; only the intercept differs. Each education dummy shifts the intercept up or down relative to the reference group.
 :::
 
@@ -781,6 +785,8 @@ tidy(mod_effect, conf.int = TRUE) |>
 ```
 
 ::: {.callout-note}
+## Reading effect coding
+
 With effect coding, the **intercept** is the grand mean (adjusted for covariates), and each education coefficient shows how far that group deviates from the grand mean. The omitted group's deviation is the negative sum of the others.
 :::
 
@@ -830,6 +836,8 @@ poly_b <- coef(mod_ord)["education_ord.L"]
 In these data the linear trend is `r sig_text(poly_p[1])`, with a `r if (poly_b < 0) "negative" else "positive"` sign (`r if (poly_b < 0) "fewer" else "more"` mentally unhealthy days with more education); the quadratic trend is `r sig_text(poly_p[2])` and the cubic trend is `r sig_text(poly_p[3])`.
 
 ::: {.callout-note}
+## When to use polynomial contrasts
+
 Polynomial contrasts are most useful when the categories have a clear, meaningful order and you want to characterize the *shape* of the trend rather than compare individual groups to a reference.
 :::
 
@@ -906,6 +914,8 @@ cat("p-value:", round(lin_test$`Pr(>F)`[2], 4), "\n")
 ```
 
 ::: {.callout-note}
+## More uses of `linearHypothesis()`
+
 `car::linearHypothesis()` is a powerful function for testing any linear combination of coefficients, not just comparisons to the reference group.
 :::
 

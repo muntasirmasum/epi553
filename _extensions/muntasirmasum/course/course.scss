@@ -291,6 +291,12 @@ main table {
   }
 }
 
+// Interactive plots print their caption as a plain paragraph; match figcaption
+main .cell-output-display > .html-widget ~ p {
+  color: $mm-muted;
+  font-size: 0.9rem;
+}
+
 main table caption {
   caption-side: top;
   color: inherit;
@@ -315,6 +321,11 @@ main .callout.callout {
       opacity: 1;
     }
   }
+}
+
+// Code in a callout title keeps the title's own background, in both modes
+.callout-title-container code {
+  background-color: transparent;
 }
 
 // ---- Lecture page furniture ---------------------------------------------

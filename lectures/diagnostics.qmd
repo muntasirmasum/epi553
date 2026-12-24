@@ -278,6 +278,7 @@ The jackknife residual is the **most powerful** residual for detecting outliers 
 ```{r}
 #| label: jackknife-residuals
 #| fig-alt: !expr sprintf("Three histograms of the residuals from the working model, labeled raw, standardized, and jackknife. All three have the same shape, a tall peak just below zero and a long right tail; raw residuals run from %.0f to %.0f days, and the standardized and jackknife residuals run from about %.1f to %.1f.", min(brfss_dx$raw_resid), max(brfss_dx$raw_resid), min(brfss_dx$jack_resid), max(brfss_dx$jack_resid))
+#| fig-cap: 'Distribution of Three Residual Types'
 brfss_dx <- brfss_dx |>
   mutate(jack_resid = rstudent(mod1))
 
@@ -322,6 +323,7 @@ This is the single most important diagnostic plot. It checks **linearity** and *
 ```{r}
 #| label: resid-vs-fitted
 #| fig-alt: "Scatter plot of jackknife residuals against fitted values with a red dashed line at zero and an orange loess curve. The points fall on parallel downward-sloping diagonal bands, one for each whole number of reported days; the lowest and densest band is people reporting 0 days. The loess curve stays near zero with a mild wave."
+#| fig-cap: 'Jackknife Residuals vs. Fitted Values'
 ggplot(brfss_dx, aes(x = fitted_val, y = jack_resid)) +
   geom_point(alpha = 0.3, color = "steelblue") +
   geom_hline(yintercept = 0, color = "red", linetype = "dashed") +
@@ -346,6 +348,7 @@ The Q-Q plot compares the distribution of the residuals to the theoretical norma
 ```{r}
 #| label: qq-plot
 #| fig-alt: "Normal Q-Q plot of the jackknife residuals with a red reference line. The points follow the line in the middle, curve sharply upward above a theoretical quantile of about 1 to reach about 4.3, and fall below the line in the lower tail, an S shape that shows strong right skew."
+#| fig-cap: 'Normal Q-Q Plot of Jackknife Residuals'
 ggplot(brfss_dx, aes(sample = jack_resid)) +
   stat_qq(alpha = 0.3, color = "steelblue") +
   stat_qq_line(color = "red", linewidth = 1) +
@@ -373,6 +376,7 @@ A histogram provides a complementary view to the Q-Q plot.
 ```{r}
 #| label: resid-histogram
 #| fig-alt: !expr sprintf("Histogram of jackknife residuals with a standard normal curve in red. The bars form a much taller and narrower peak just below zero than the normal curve, and a long thin right tail reaches about %.1f.", max(brfss_dx$jack_resid))
+#| fig-cap: 'Histogram of Jackknife Residuals with Normal Curve'
 ggplot(brfss_dx, aes(x = jack_resid)) +
   geom_histogram(aes(y = after_stat(density)), bins = 50,
                  fill = "steelblue", color = "white", alpha = 0.8) +
@@ -392,6 +396,7 @@ The **Scale-Location** plot shows $\sqrt{|\text{standardized residuals}|}$ vs. f
 ```{r}
 #| label: scale-location
 #| fig-alt: "Scale-location plot of the square root of the absolute standardized residuals against fitted values, with an orange loess curve. The points form curved bands, and the loess curve rises from about 0.4 near a fitted value of 0 to about 1.2 near 14, showing that the spread grows with the fitted value."
+#| fig-cap: 'Scale-Location Plot'
 brfss_dx <- brfss_dx |>
   mutate(sqrt_abs_std = sqrt(abs(std_resid)))
 
@@ -414,6 +419,8 @@ R provides four built-in diagnostic plots through `plot()` on an `lm` object. Th
 #| label: base-diagnostics
 #| fig-alt: !expr sprintf("R's four default diagnostic panels for the working model. Residuals versus fitted shows diagonal bands with a red smoother that lies below zero for most of the range. The Q-Q plot is S-shaped with a heavy upper tail. Scale-location rises from left to right. Residuals versus leverage shows leverages up to about %.3f and no Cook's distance contour within the plotted area.", max(hatvalues(mod1)))
 #| fig-height: 8
+#| fig-cap: 'Base R Diagnostic Plots'
+#| fig-show: hold
 par(mfrow = c(2, 2))
 plot(mod1)
 par(mfrow = c(1, 1))
@@ -451,7 +458,7 @@ tibble(
 **Interpretation:** The Breusch-Pagan test gives χ² = `r round(bp_test$ChiSquare, 1)` on `r bp_test$Df` df (`r fmt_p(bp_test$p)`), providing `r if (bp_test$p < 0.05) "strong statistical evidence of heteroscedasticity" else "no statistical evidence of heteroscedasticity"`. However, this must be interpreted cautiously in the context of the note below.
 
 ::: {.callout-note}
-## Note
+## Formal tests in large samples
 
 With very large samples (n = 5000), formal tests are often overpowered and detect trivial departures from assumptions. In large samples, the **visual** diagnostic is typically more informative than the p-value. If the Q-Q plot looks reasonable and the residual plot has no alarming pattern, you may proceed even if a formal test rejects.
 :::
@@ -474,6 +481,8 @@ If the Q-Q plot suggests right skew, we can try a log transformation. Since our 
 ```{r}
 #| label: log-transformation
 #| fig-alt: "Two normal Q-Q plots of jackknife residuals. Left, original scale, the points bend sharply away from the red line in an S shape with a long upper tail. Right, log of Y plus 1, the points stay much closer to the line, though a milder S shape remains."
+#| fig-cap: 'Q-Q Plots: Original Scale vs. Log(Y+1) Scale'
+#| fig-show: hold
 mod_log <- lm(log(menthlth_days + 1) ~ physhlth_days + sleep_hrs + age + sex + bmi,
               data = brfss_dx)
 
@@ -492,7 +501,7 @@ par(mfrow = c(1, 1))
 **Interpretation:** The log(Y+1) transformation substantially improves the Q-Q plot. The original scale (left panel) shows the severe right-tail departure we identified earlier. The transformed scale (right panel) shows points that track the reference line much more closely, though an S-shaped departure remains. The transformation compresses the long right tail of the outcome distribution, making the residuals more symmetric. However, the improvement is not perfect because the outcome includes many exact zeros (respondents with 0 mentally unhealthy days), which the log transformation cannot fully normalize.
 
 ::: {.callout-important}
-## Important
+## Interpretation after a log transformation
 
 Transforming the outcome changes the interpretation of the coefficients. With $\log(Y+1)$, a one-unit increase in $X$ is associated with a **multiplicative** change in $Y+1$, not an additive change.
 :::
@@ -598,6 +607,7 @@ cat("Number of high-leverage points (> 3x average):", nrow(high_lev), "\n")
 ```{r}
 #| label: leverage-plot
 #| fig-alt: !expr sprintf("Scatter plot of leverage for each of the %s observations by row number, with dashed lines at 2 and 3 times the average leverage (%.4f and %.4f). Most points sit below 0.002; %d points lie above the 3 times line, the highest near %.3f.", format(n, big.mark = ","), 2 * h_bar, 3 * h_bar, nrow(high_lev), max(brfss_dx$leverage))
+#| fig-cap: 'Leverage Values by Observation Index'
 ggplot(brfss_dx, aes(x = seq_len(n), y = leverage)) +
   geom_point(alpha = 0.3, color = "steelblue") +
   geom_hline(yintercept = 2 * h_bar, color = "orange", linetype = "dashed",
@@ -650,6 +660,7 @@ cat("Number of influential points (D > 4/n):", nrow(influential_obs), "\n")
 ```{r}
 #| label: cooks-plot
 #| fig-alt: !expr sprintf("Scatter plot of Cook's distance for each observation by row number, with a red dashed line at 4/n = %s. Most points lie near zero; %d points lie above the line, and the largest Cook's distance is %.3f.", format(round(cooks_threshold, 4), scientific = FALSE), nrow(influential_obs), max(brfss_dx$cooks_d))
+#| fig-cap: 'Cook''s Distance by Observation Index'
 ggplot(brfss_dx, aes(x = seq_len(n), y = cooks_d)) +
   geom_point(alpha = 0.3, color = "steelblue") +
   geom_hline(yintercept = cooks_threshold, color = "red",
@@ -715,6 +726,7 @@ This plot combines residuals and leverage, with Cook's distance contours overlai
 ```{r}
 #| label: resid-leverage
 #| fig-alt: !expr sprintf("Scatter plot of jackknife residuals against leverage, with point size proportional to Cook's distance and a red dashed line at 3 times the average leverage. Most points cluster at low leverage with residuals between about -2 and 4. A group of points to the right of the line with residuals near 2 to 3.5 are the largest circles, but the largest Cook's distance is only %.3f.", max(brfss_dx$cooks_d))
+#| fig-cap: 'Jackknife Residuals vs. Leverage'
 ggplot(brfss_dx, aes(x = leverage, y = jack_resid)) +
   geom_point(aes(size = cooks_d), alpha = 0.3, color = "steelblue") +
   geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
@@ -966,6 +978,8 @@ set.seed(1220)
 ```{r}
 #| label: ex1-clean
 #| fig-alt: "Two diagnostic plots for a simulated well-specified model. Residuals versus fitted is a shapeless cloud around zero with a nearly flat smoother. The Q-Q plot points fall close to the diagonal line."
+#| fig-cap: 'Example 1: The "Clean" Baseline'
+#| fig-show: hold
 n <- 200
 ex1 <- tibble(x = rnorm(n), y = 2 + 1.5 * x + rnorm(n, sd = 1))
 fit1 <- lm(y ~ x, data = ex1)
@@ -1016,6 +1030,7 @@ The residuals-vs-fitted plot is a shapeless cloud with a flat loess line, and th
 ```{r}
 #| label: ex2-nonlinear
 #| fig-alt: "Residuals versus fitted plot for a straight-line fit to curved data. The residuals and the smoother form a clear U shape, positive at both ends (up to about 5) and about -2 in the middle."
+#| fig-cap: 'Example 2: Missed Nonlinearity (the U-curve)'
 ex2 <- tibble(x = runif(n, -3, 3),
               y = 2 + 0.5 * x + 0.8 * x^2 + rnorm(n, sd = 1))
 fit2 <- lm(y ~ x, data = ex2)
@@ -1062,6 +1077,8 @@ A systematic curve in the residuals-vs-fitted plot means the *mean structure* is
 ```{r}
 #| label: ex3-hetero
 #| fig-alt: "Two diagnostic plots for simulated data whose noise grows with X. Residuals versus fitted fans out like a megaphone, from about plus or minus 2 at fitted values near 5 to about plus or minus 20 near 20, with a smoother that is roughly flat and dips at the right. The scale-location smoother rises steadily from left to right."
+#| fig-cap: 'Example 3: Heteroscedasticity (the megaphone)'
+#| fig-show: hold
 x <- runif(n, 1, 10)
 ex3 <- tibble(x = x, y = 1 + 2 * x + rnorm(n, sd = x))
 fit3 <- lm(y ~ x, data = ex3)
@@ -1112,6 +1129,8 @@ A flat loess line with a spreading cloud means the *mean* model is fine but the 
 ```{r}
 #| label: ex4-skew
 #| fig-alt: "Two plots for a simulated model with right-skewed errors. The Q-Q plot follows the line in the lower half and curves sharply upward in the upper tail, to about 6. The histogram of studentized residuals is piled up just below zero with a long right tail."
+#| fig-cap: 'Example 4: Right-Skewed Residuals (the Q-Q hockey stick)'
+#| fig-show: hold
 x <- rnorm(n)
 ex4 <- tibble(x = x, y = 2 + 1.5 * x + (rexp(n, rate = 1) - 1))
 fit4 <- lm(y ~ x, data = ex4)
@@ -1163,6 +1182,8 @@ When the upper tail of the Q-Q plot peels *upward* off the line, the residuals h
 ```{r}
 #| label: ex5-influential
 #| fig-alt: !expr sprintf("Two plots for simulated linear data plus one bad point at x = 10, y = -8. The scatter plot shows a cloud rising steeply, but the fitted red line is pulled flatter by the bad point (slope %.2f; %.2f without it). The residuals versus leverage plot shows that point alone at leverage about %.2f, far beyond the Cook's distance contours of 0.5 and 1.", coef(fit5)[2], coef(lm(y ~ x, data = ex5[-n, ]))[2], hatvalues(fit5)[n])
+#| fig-cap: 'Example 5: One Influential High-Leverage Point'
+#| fig-show: hold
 x5 <- c(rnorm(n - 1), 10)
 ex5 <- tibble(x = x5,
               y = c(2 + 1.5 * x5[-n] + rnorm(n - 1, sd = 1), -8))
@@ -1216,6 +1237,8 @@ This point has high leverage (extreme in $X$) *and* a large residual. That is th
 ```{r}
 #| label: ex6-outlier-noinfluence
 #| fig-alt: "Two plots for simulated linear data with one point at x = 0 moved up to y = 25. The scatter plot shows the point far above the cloud while the fitted line still runs through the cloud. The residuals versus leverage plot shows that point with a standardized residual above 10 but among the lowest leverage in the data, inside the Cook's distance contours."
+#| fig-cap: 'Example 6: A Y-Outlier with Little Influence'
+#| fig-show: hold
 ex6 <- tibble(x = rnorm(n), y = 2 + 1.5 * x + rnorm(n, sd = 1))
 ex6$x[100] <- 0    # put the bad point at the center of X ...
 ex6$y[100] <- 25   # ... and give it an extreme Y
@@ -1319,6 +1342,7 @@ The classic collinearity signature: large overall $F$, no significant individual
 ```{r}
 #| label: ex8-bigN
 #| fig-alt: "Residuals versus fitted plot for a simulated linear model with 5,000 points and slightly increasing noise. The residuals form an even band around zero, about plus or minus 3, with a flat smoother; the band is only slightly wider on the right."
+#| fig-cap: 'Example 8: Big Sample, Trivial Departure, Test Screams Anyway'
 n_big <- 5000
 x <- runif(n_big, 1, 10)
 ex8 <- tibble(x = x, y = 1 + 2 * x + rnorm(n_big, sd = 1 + 0.05 * x))

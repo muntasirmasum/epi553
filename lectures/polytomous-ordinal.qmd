@@ -265,6 +265,7 @@ Holding all else constant, current smokers have a relative risk ratio of **`r f2
 ```{r}
 #| label: multinom-pred
 #| fig-alt: "Three-panel line chart of predicted probabilities from the multinomial model against income category 1 to 8, one panel per health category. Excellent/VG rises from about 18% to 58%. Good rises a little to about 37% at middle incomes and ends near 32%. Fair/Poor falls from about 52% to 9%."
+#| fig-cap: 'Predicted Probability of Each Health Category by Income'
 ggpredict(mod_multi, terms = "income_cat [1:8]") |>
   plot() +
   labs(title = "Predicted Probability of Each Health Category by Income",
@@ -369,6 +370,7 @@ For example, smoking has OR = `r f2(or_smk$estimate)` (95% CI `r f2(or_smk$conf.
 ```{r}
 #| label: polr-pred
 #| fig-alt: "Three-panel line chart of predicted probabilities from the ordinal model against income category 1 to 8. Excellent/VG rises from about 17% to 57%. Good stays near 40%, peaking at about 43% at incomes 3 and 4 and ending near 32%. Fair/Poor falls from about 44% to 11%."
+#| fig-cap: 'Ordinal Model: Predicted Probability of Each Health Category'
 ggpredict(mod_ord, terms = "income_cat [1:8]") |>
   plot(show_ci = FALSE) +
   labs(title = "Ordinal Model: Predicted Probability of Each Health Category",
@@ -395,6 +397,7 @@ The idea is to fit separate binary logistic regressions at each cumulative cut-p
 ```{r}
 #| label: visual-po-check
 #| fig-alt: "Dot-and-interval plot of log-odds coefficients from two cumulative binary models, one per cut-point (at or below Excellent/VG, red circles; at or below Good, blue triangles), for six predictors. Current smoking (about -0.75 and -0.68), female sex (about 0.10 and 0.15), and exercise (about 0.58 and 0.70) overlap across cut-points. Income (about 0.23 and 0.34) has narrow intervals that do not overlap. BMI and age are close to 0 at both cut-points."
+#| fig-cap: 'Visual Check: Proportional Odds Assumption'
 cut1 <- glm(I(as.numeric(genhlth_ord) <= 1) ~ age + sex + bmi + exercise + income_cat + smoker,
             data = brfss_poly, family = binomial)
 cut2 <- glm(I(as.numeric(genhlth_ord) <= 2) ~ age + sex + bmi + exercise + income_cat + smoker,

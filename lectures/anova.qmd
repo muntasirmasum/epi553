@@ -343,6 +343,7 @@ summary_stats <- bmd_data |>
 
 summary_stats |> 
   kable(digits = 3, 
+        col.names = c("Activity group", "n", "Mean", "SD", "Median", "Min", "Max"),
         caption = "Descriptive statistics for BMD by physical activity level")
 ```
 

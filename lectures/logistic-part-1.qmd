@@ -281,6 +281,7 @@ These are not edge cases: they arise routinely whenever you apply linear regress
 ```{r}
 #| label: linear-prob-model
 #| fig-alt: "Scatter plot of frequent mental distress (jittered 0 or 1) against age, 18 to 80, with points in two horizontal bands at 0 and 1. A red straight line (linear regression) and a black dashed curve (logistic regression) both fall gently from about 21% at age 18 to about 8% at age 80 and nearly overlap; neither leaves the 0 to 1 range."
+#| fig-cap: 'Linear vs. Logistic Fit for a Binary Outcome'
 # Create numeric version of outcome
 brfss_logistic <- brfss_logistic |>
   mutate(fmd_num = as.numeric(fmd == "Yes"))
@@ -330,6 +331,7 @@ This function has a characteristic **S-shape** (sigmoid curve) that is bounded b
 
 ```{r}
 #| label: logistic-curve
+#| fig-cap: 'The Logistic Function. $f(z) = 1 / (1 + e^{-z})$. Real-life example: sleep hours predicting P(frequent mental distress)'
 # Fit a simple logistic model using sleep hours to anchor the real-life annotations
 mod_sleep_demo <- glm(fmd_num ~ sleep_hrs, data = brfss_logistic,
                       family = binomial(link = "logit"))
@@ -384,12 +386,8 @@ plot_ly() |>
     name       = "BRFSS: sleep hrs → P(FMD)"
   ) |>
   layout(
-    title = list(
-      text = "<b>The Logistic Function</b><br><sup>f(z) = 1 / (1 + e<sup>−z</sup>)   |   Real-life example: sleep hours predicting P(frequent mental distress)</sup>",
-      x    = 0.5
-    ),
     xaxis = list(
-      title      = "z  =  β₀ + β₁·X₁ + ··· + βₖ·Xₖ  (linear predictor / log-odds)",
+      title      = "z  =  β₀ + β₁·X₁ + ··· + βₖ·Xₖ<br>(linear predictor / log-odds)",
       zeroline   = FALSE,
       range      = c(-6, 6)
     ),
@@ -398,7 +396,7 @@ plot_ly() |>
       tickformat = ".0%",
       range      = c(0, 1)
     ),
-    legend = list(orientation = "h", y = -0.18),
+    legend = list(orientation = "h", y = -0.34),
     hovermode  = "closest",
     annotations = list(
       list(x = -3.5, y = 0.22,
@@ -461,6 +459,7 @@ This means the event is one-quarter as likely to happen as not happen, or equiva
 ```{r}
 #| label: odds-illustration
 #| fig-alt: "Two line charts side by side, each against the probability of the event from 0 to 1. Left, log-odds: an S-shaped curve rising from about -4.6 at probability 0.01 through 0 at probability 0.5 to about 4.6 at 0.99. Right, odds: a curve that stays near 0 for most of the range, equals 1 at probability 0.5, and shoots up to 99 as the probability approaches 1."
+#| fig-cap: 'Probability, Odds, and Log-Odds'
 tibble(Probability = seq(0.01, 0.99, by = 0.01)) |>
   mutate(Odds = Probability / (1 - Probability),
          `Log-Odds` = log(Odds)) |>
@@ -596,6 +595,7 @@ tibble(
 ```{r}
 #| label: predicted-probs-age
 #| fig-alt: "Line chart of the predicted probability of frequent mental distress against age, 18 to 80, from the age-only logistic model. The line falls steadily from about 22% at age 18 to about 8% at age 80, with a grey 95% confidence band that is widest at the youngest ages."
+#| fig-cap: 'Predicted Probability of Frequent Mental Distress by Age'
 ggpredict(mod_age, terms = "age [18:80]") |>
   plot() +
   labs(title = "Predicted Probability of Frequent Mental Distress by Age",

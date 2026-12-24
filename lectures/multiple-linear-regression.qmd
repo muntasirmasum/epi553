@@ -199,14 +199,12 @@ brfss_mlr |>
 
 ```{r}
 #| label: outcome-distribution
-#| fig-cap: Distribution of Mentally Unhealthy Days (BRFSS 2020)
+#| fig-cap: 'Distribution of Mentally Unhealthy Days in the Past 30 Days. BRFSS 2020 Analytic Sample (n = 5,000)'
 p_hist <- ggplot(brfss_mlr, aes(x = menthlth_days)) +
   geom_histogram(binwidth = 1, fill = "steelblue", color = "white", alpha = 0.85) +
   labs(
-    title    = "Distribution of Mentally Unhealthy Days in the Past 30 Days",
-    subtitle = "BRFSS 2020 Analytic Sample (n = 5,000)",
-    x        = "Number of Mentally Unhealthy Days",
-    y        = "Count"
+    x = "Mentally Unhealthy Days",
+    y = "Count"
   ) +
   theme_minimal(base_size = 13)
 
@@ -216,7 +214,7 @@ ggplotly(p_hist)
 [Figure description: histogram of mentally unhealthy days for the 5,000 adults. The tallest bar by far is at 0 days (`r round(100 * mean(brfss_mlr$menthlth_days == 0))`% of the sample); smaller spikes appear at round numbers such as 5, 10, 15, and 20, and at 30 days (`r round(100 * mean(brfss_mlr$menthlth_days == 30))`%).]{.visually-hidden}
 
 ::: {.callout-note}
-## Note
+## Right-skewed outcome
 
 The outcome is right-skewed: most respondents (`r round(100 * mean(brfss_mlr$menthlth_days == 0))`%) report zero mentally unhealthy days, with a long tail toward 30. This is common in count outcomes and is worth keeping in mind when we evaluate model assumptions later.
 :::
@@ -801,6 +799,7 @@ We assess the LINE assumptions through residual plots. Use `plot(model)` in base
 #| fig-alt: !expr sprintf("Four diagnostic panels for Model 3. Residuals versus fitted shows parallel downward-sloping diagonal bands, one for each whole number of days, with the trend line dipping below zero at middle fitted values. The Q-Q plot bends sharply away from the reference line in an S shape with a heavy upper tail, reflecting the right skew. Scale-location shows curved bands and a rising trend line, so the spread grows with the fitted value. Residuals versus leverage shows all leverages below %.3f and no point near a Cook's distance contour.", max(hatvalues(m3)) + 0.0005)
 #| fig-height: 8
 #| fig-cap: Standard Residual Diagnostic Plots
+#| fig-show: hold
 par(mfrow = c(2, 2))
 plot(m3, which = c(1, 2, 3, 5), col = adjustcolor("steelblue", alpha.f = 0.3), pch = 16)
 par(mfrow = c(1, 1))

@@ -362,6 +362,7 @@ A forest plot is the standard way to visualize multiple ORs and their CIs:
 ```{r}
 #| label: forest-plot
 #| fig-alt: "Forest plot of adjusted odds ratios with 95% confidence intervals on a log-scale x-axis, with a dashed red reference line at 1. From largest to smallest: female sex about 1.8, current smoking about 1.5, exercise about 1.2 with an interval that crosses 1, physically unhealthy days and BMI just above 1, age just below 1, income about 0.90, and sleep hours about 0.83. Every interval except exercise lies entirely on one side of 1."
+#| fig-cap: 'Forest Plot of Adjusted Odds Ratios for Frequent Mental Distress'
 ci_table |>
   ggplot(aes(x = estimate, y = reorder(term_names[term], estimate))) +
   geom_vline(xintercept = 1, linetype = "dashed", color = "red") +
@@ -437,6 +438,7 @@ lr_int |>
 ```{r}
 #| label: interaction-plot
 #| fig-alt: "Dot-and-interval plot of the predicted probability of FMD by exercise (No, Yes) and sex. Women are higher at both levels, about 16% without exercise and 13% with it; men are about 8% at both levels. The 95% intervals are wide, especially for adults who do not exercise."
+#| fig-cap: 'Predicted Probability of FMD by Exercise and Sex'
 ggpredict(mod_interact, terms = c("exercise", "sex")) |>
   plot() +
   labs(title = "Predicted Probability of FMD by Exercise and Sex",
@@ -530,6 +532,7 @@ hl_test
 ```{r}
 #| label: calibration-plot
 #| fig-alt: "Calibration plot of the observed proportion with FMD against the mean predicted probability in 10 deciles, with a dashed red 45-degree line. Predictions run from about 3% to 43%. The points follow the line closely; the largest departures, about 3 percentage points above the line, are near predicted probabilities of 12% to 15%."
+#| fig-cap: 'Calibration Plot: Observed vs. Predicted Probability of FMD'
 calib <- brfss_logistic |>
   mutate(pred_prob = fitted(mod_full),
          obs_outcome = as.numeric(fmd) - 1,
@@ -574,6 +577,7 @@ The **AUC** (area under the ROC curve) summarizes discrimination:
 ```{r}
 #| label: roc-curve
 #| fig-alt: "ROC curve with sensitivity on the y-axis and specificity on the x-axis running from 1 to 0, plus a dashed red diagonal for chance. The curve rises steeply at first and stays well above the diagonal throughout; the subtitle gives AUC = 0.761."
+#| fig-cap: 'ROC Curve for Frequent Mental Distress Model'
 roc_obj <- roc(
   response = brfss_logistic$fmd,
   predictor = fitted(mod_full),
@@ -611,6 +615,7 @@ For continuous predictors, logistic regression assumes a **linear relationship b
 ```{r}
 #| label: linearity-logit
 #| fig-alt: "Scatter plot of the observed log-odds of FMD in 10 age groups against the group's mean age (about 23 to 79 years), with a dashed orange straight-line fit. The log-odds fall from about -1.4 to about -2.7. The points sit near the line, a little above it between ages 50 and 70 and below it in the two oldest groups."
+#| fig-cap: 'Linearity in the Logit: Age'
 # Observed log-odds of FMD within 10 equal-sized age groups
 emp_logit <- brfss_logistic |>
   mutate(age_group = ntile(age, 10)) |>
@@ -646,6 +651,7 @@ Cook's distance and standardized residuals from logistic regression can be exami
 ```{r}
 #| label: cooks-distance-logistic
 #| fig-alt: "Scatter plot of Cook's distance for each of the 5,000 observations against observation index, with a dashed red line at the 4/n threshold of 0.0008. Most points lie near 0; several hundred scattered points sit above the line, and the largest value is about 0.005."
+#| fig-cap: 'Cook''s Distance for Logistic Regression Model'
 brfss_logistic |>
   mutate(cooks_d = cooks.distance(mod_full),
          row_id = row_number()) |>

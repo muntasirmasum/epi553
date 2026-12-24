@@ -514,7 +514,8 @@ cat("=== BACKWARD ELIMINATION ===\n\n")
 # Step 1: Maximum model
 mod_back <- mod_max
 cat("Step 1: Maximum model\n")
-cat("Variables:", paste(names(coef(mod_back))[-1], collapse = ", "), "\n")
+vars <- paste(names(coef(mod_back))[-1], collapse = ", ")
+cat(strwrap(paste("Variables:", vars), width = 80), sep = "\n")
 
 # Show p-values for the maximum model
 pvals <- tidy(mod_back) |>

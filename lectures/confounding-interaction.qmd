@@ -508,6 +508,8 @@ tribble(
 ```
 
 ::: {.callout-note}
+## Interaction model vs. stratified analysis
+
 The interaction model and the stratified analysis give identical stratum-specific equations. The advantage of the interaction model is that it provides a **formal test** of the difference between slopes and allows adjustment for additional covariates.
 :::
 
@@ -664,6 +666,8 @@ ggplot(pred_cont, aes(x = x, y = predicted, color = group, fill = group)) +
 ```
 
 ::: {.callout-note}
+## Reading the plot
+
 If the lines are approximately parallel, age does not modify the sleep effect. If they fan out or converge, the interaction is meaningful.
 :::
 
@@ -728,7 +732,7 @@ The standard approach in epidemiology is to compare the **crude** (unadjusted) e
 4. If the change exceeds **10%**, $X_2$ is a confounder and should be included in the model
 
 ::: {.callout-important}
-## Important
+## The 10% rule is a convention
 
 This is a rule of thumb, not a rigid cutoff. The 10% threshold is conventional, not absolute. Some researchers use 5% or 15% depending on context.
 :::

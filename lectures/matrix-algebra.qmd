@@ -141,6 +141,7 @@ bp_data |>
 
 ```{r}
 #| label: interactive-scatter
+#| fig-cap: 'BMI vs Systolic BP in NHANES (Interactive - hover for details)'
 # Color points by hypertension status (BP >= 140)
 bp_data <- bp_data |>
   mutate(BP_Status = ifelse(BPSysAve >= 140, "Hypertensive", "Normal"))
@@ -158,8 +159,7 @@ plot_ly(bp_data,
         type = 'scatter',
         mode = 'markers',
         marker = list(size = 8, opacity = 0.6)) |>
-  layout(title = "BMI vs Systolic BP in NHANES (Interactive - hover for details)",
-         xaxis = list(title = "Body Mass Index (kg/m²)"),
+  layout(xaxis = list(title = "Body Mass Index (kg/m²)"),
          yaxis = list(title = "Systolic Blood Pressure (mmHg)"))
 ```
 
@@ -437,13 +437,15 @@ model <- lm(BPSysAve ~ Age + BMI + Physically_Active + Current_Smoker,
 
 # Compare results
 comparison <- data.frame(
-  Coefficient = c("Intercept", "Age", "BMI", "Physically_Active", "Current_Smoker"),
+  Coefficient = c("Intercept", "Age", "BMI", "Physically Active", "Current Smoker"),
   Matrix_Calculation = as.vector(beta_hat),
   lm_Function = coef(model)
 )
 
 comparison |>
   kable(caption = "Comparison: Manual vs lm()",
+        col.names = c("Coefficient", "Matrix calculation", "lm() function"),
+        row.names = FALSE,
         digits = 4) |>
   kable_styling(bootstrap_options = c("striped", "hover"))
 ```
@@ -476,12 +478,13 @@ interpretation <- data.frame(
 )
 
 interpretation |>
-  kable(caption = "Clinical Interpretation of Regression Coefficients") |>
+  kable(caption = "Clinical Interpretation of Regression Coefficients",
+        col.names = c("Predictor", "Effect", "p-value", "Meaning")) |>
   kable_styling(bootstrap_options = c("striped", "hover"))
 
 # Interactive coefficient plot
 coef_plot_data <- data.frame(
-  Variable = c("Age", "BMI", "Physically_Active", "Current_Smoker"),
+  Variable = c("Age", "BMI", "Physically Active", "Current Smoker"),
   Coefficient = beta_hat[2:5],
   SE = sqrt(diag(vcov(model)))[2:5]
 )
@@ -490,7 +493,8 @@ plot_ly(coef_plot_data, x = ~Variable, y = ~Coefficient,
         error_y = list(array = ~SE, color = 'rgba(0,0,0,0.3)'),
         type = 'scatter', mode = 'markers',
         marker = list(size = 12, color = 'steelblue')) |>
-  layout(title = "Regression Coefficients with Standard Errors",
+  layout(title = "Coefficients with Standard Errors",
+         margin = list(t = 50),
          yaxis = list(title = "Effect on Systolic BP (mmHg)"),
          xaxis = list(title = ""),
          hovermode = 'closest')
@@ -504,6 +508,7 @@ plot_ly(coef_plot_data, x = ~Variable, y = ~Coefficient,
 
 ```{r}
 #| label: predicted-obs
+#| fig-cap: 'Predicted vs Observed Systolic BP'
 # Add predictions to data
 bp_data$predicted <- as.vector(X %*% beta_hat)
 bp_data$residual <- bp_data$BPSysAve - bp_data$predicted
@@ -529,8 +534,7 @@ plot_ly(bp_data,
             name = 'Perfect Prediction',
             showlegend = TRUE,
             inherit = FALSE) |>
-  layout(title = "Predicted vs Observed Systolic BP",
-         xaxis = list(title = "Predicted Systolic BP (mmHg)"),
+  layout(xaxis = list(title = "Predicted Systolic BP (mmHg)"),
          yaxis = list(title = "Observed Systolic BP (mmHg)"))
 ```
 
@@ -588,7 +592,8 @@ data.frame(
   Predictors = c("Age, BMI, Active, Smoker", "Age, BMI, Weight, Active, Smoker"),
   Condition_number = round(c(cond_good, cond_bad), 1)
 ) |>
-  kable(caption = "Adding Weight makes X'X much closer to singular") |>
+  kable(caption = "Adding Weight makes X'X much closer to singular",
+        col.names = c("Predictors", "Condition number")) |>
   kable_styling(bootstrap_options = c("striped", "hover"))
 ```
 
@@ -682,7 +687,8 @@ scenarios <- data.frame(
 )
 
 scenarios |>
-  kable(caption = "When You'll Encounter These Concepts") |>
+  kable(caption = "When You'll Encounter These Concepts",
+        col.names = c("Scenario", "Matrix concept involved", "What to do")) |>
   kable_styling(bootstrap_options = c("striped", "hover"))
 ```
 
@@ -716,7 +722,8 @@ reference <- data.frame(
 )
 
 reference |>
-  kable(caption = "Essential R Commands for Matrix Operations") |>
+  kable(caption = "Essential R Commands for Matrix Operations",
+        col.names = c("Operation", "R code", "When you need it")) |>
   kable_styling(bootstrap_options = c("striped", "hover"))
 ```
 
@@ -763,7 +770,8 @@ plot_ly(
   colors = colorRamp(c("blue", "white", "red")),
   zmin = -1, zmax = 1
 ) |>
-  layout(title = "Correlation Heatmap of Predictors (Interactive)")
+  layout(title = "Correlation Heatmap of Predictors",
+         margin = list(t = 50))
 ```
 
 [Figure description: interactive heatmap of correlations among age, BMI, physical activity, and current smoking, colored from blue (-1) through white (0) to red (+1). The diagonal is 1; every off-diagonal correlation is between `r round(min(cor_matrix[upper.tri(cor_matrix)]), 2)` and `r round(max(cor_matrix[upper.tri(cor_matrix)]), 2)`, so the off-diagonal cells are close to white.]{.visually-hidden}

@@ -108,6 +108,7 @@ summary_stats <- bp_bmi_data |>
 
 summary_stats |> 
   kable(digits = 2, 
+        col.names = c("BMI category", "n", "Mean", "SD", "Median", "Min", "Max"),
         caption = "Descriptive Statistics: Systolic BP by BMI Category")
 ```
 

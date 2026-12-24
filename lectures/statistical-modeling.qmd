@@ -283,13 +283,12 @@ tidy(model_linear_simple, conf.int = TRUE) |>
 
 ```{r}
 #| label: plot-linear-simple
+#| fig-cap: 'Relationship Between Age and Diabetes. Simple Linear Regression'
 # Create scatter plot with regression line
 p1 <- ggplot(brfss_clean, aes(x = age_cont, y = diabetes)) +
   geom_jitter(alpha = 0.2, width = 0.5, height = 0.02, color = "steelblue") +
   geom_smooth(method = "lm", se = TRUE, color = "red", linewidth = 1.2) +
   labs(
-    title = "Relationship Between Age and Diabetes",
-    subtitle = "Simple Linear Regression",
     x = "Age (years)",
     y = "Probability of Diabetes"
   ) +
@@ -353,6 +352,7 @@ The same curve can be built by hand with `predict()`. The 95% confidence band is
 
 ```{r}
 #| label: pred-by-hand
+#| fig-cap: 'Predicted Probability of Diabetes by Age. Simple logistic regression with 95% confidence band'
 # Predicted probabilities with a 95% confidence band
 pred_data <- data.frame(age_cont = seq(18, 80, by = 1))
 pred_link <- predict(model_logistic_simple, newdata = pred_data,
@@ -370,8 +370,6 @@ p2 <- ggplot(pred_data, aes(x = age_cont, y = predicted_prob)) +
               alpha = 0.2, fill = "darkred") +
   geom_line(color = "darkred", linewidth = 1.5) +
   labs(
-    title = "Predicted Probability of Diabetes by Age",
-    subtitle = "Simple logistic regression with 95% confidence band",
     x = "Age (years)",
     y = "Predicted Probability of Diabetes"
   ) +
@@ -475,6 +473,7 @@ dummy_table |>
 
 ```{r}
 #| label: plot-education-effects
+#| fig-cap: 'Association Between Education and Diabetes. Adjusted Odds Ratios (reference: < High school)'
 # Extract education coefficients
 educ_coefs <- tidy(model_logistic_multiple, exponentiate = TRUE, conf.int = TRUE) |>
   filter(str_detect(term, "education")) |>
@@ -516,8 +515,6 @@ p3 <- ggplot(educ_coefs_full, aes(x = education_level, y = estimate)) +
                   size = 0.8, color = "darkblue") +
   coord_flip() +
   labs(
-    title = "Association Between Education and Diabetes",
-    subtitle = "Adjusted Odds Ratios (reference: < High school)",
     x = "Education Level",
     y = "Odds Ratio (95% CI)"
   ) +
@@ -581,6 +578,7 @@ tidy(model_interaction, exponentiate = TRUE, conf.int = TRUE) |>
 
 ```{r}
 #| label: plot-interaction
+#| fig-cap: 'Predicted Probability of Diabetes by Age and Sex. Testing for Age × Sex Interaction'
 # Generate predicted probabilities by sex
 pred_interact <- ggpredict(model_interaction, terms = c("age_cont [18:80]", "sex"))
 
@@ -589,8 +587,6 @@ p4 <- ggplot(pred_interact, aes(x = x, y = predicted, color = group, fill = grou
   geom_line(linewidth = 1.2) +
   geom_ribbon(aes(ymin = conf.low, ymax = conf.high), alpha = 0.2, color = NA) +
   labs(
-    title = "Predicted Probability of Diabetes by Age and Sex",
-    subtitle = "Testing for Age × Sex Interaction",
     x = "Age (years)",
     y = "Predicted Probability of Diabetes",
     color = "Sex",
@@ -602,7 +598,9 @@ p4 <- ggplot(pred_interact, aes(x = x, y = predicted, color = group, fill = grou
   theme_minimal(base_size = 12) +
   theme(legend.position = "bottom")
 
-ggplotly(p4)
+ggplotly(p4) |>
+  style(showlegend = FALSE, traces = 3:4) |>  # list each sex once, not its band too
+  layout(legend = list(y = -0.25))
 ```
 
 [Figure description: interactive line chart of predicted probability of diabetes by age, one line per sex with shaded 95% confidence bands. Females rise from `r round(100 * pred_interact$predicted[pred_interact$x == 18 & pred_interact$group == "Female"])`% at age 18 to `r round(100 * pred_interact$predicted[pred_interact$x == 80 & pred_interact$group == "Female"])`% at age 80; males from `r round(100 * pred_interact$predicted[pred_interact$x == 18 & pred_interact$group == "Male"])`% to `r round(100 * pred_interact$predicted[pred_interact$x == 80 & pred_interact$group == "Male"])`%. The bands overlap across most of the age range.]{.visually-hidden}
@@ -677,6 +675,7 @@ vif_df |>
 
 ```{r}
 #| label: cooks-distance
+#| fig-cap: 'Cook''s Distance: Identifying Influential Observations. Values > 1 indicate potentially influential observations'
 # Calculate Cook's distance
 cooks_d <- cooks.distance(model_logistic_multiple)
 
@@ -692,8 +691,6 @@ p5 <- ggplot(influence_df, aes(x = observation, y = cooks_d, color = influential
   geom_point(alpha = 0.6) +
   geom_hline(yintercept = 1, linetype = "dashed", color = "red") +
   labs(
-    title = "Cook's Distance: Identifying Influential Observations",
-    subtitle = "Values > 1 indicate potentially influential observations",
     x = "Observation Number",
     y = "Cook's Distance",
     color = "Influential?"

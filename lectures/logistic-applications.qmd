@@ -356,6 +356,7 @@ The LR statistic is `r f2(lr_int$Deviance[2])` on `r lr_int$Df[2]` df (`r fmt_p(
 ```{r}
 #| label: interaction-plot
 #| fig-alt: "Dot-and-interval plot of the predicted probability of FMD by exercise (No, Yes) and sex. Women are higher at both levels, about 15% without exercise and 13% with it; men are about 8% at both levels. The 95% intervals for adults who do not exercise are wide."
+#| fig-cap: 'Predicted Probability of FMD by Exercise and Sex'
 ggpredict(mod_int, terms = c("exercise", "sex")) |>
   plot() +
   labs(title = "Predicted Probability of FMD by Exercise and Sex",
@@ -445,6 +446,7 @@ McFadden's R² is `r fit_stats[["McFadden R²"]]`. The Hosmer-Lemeshow test `r i
 ```{r}
 #| label: forest
 #| fig-alt: "Forest plot of adjusted odds ratios with 95% confidence intervals on a log-scale x-axis, with a dashed grey reference line at 1. From largest to smallest: female sex about 1.8, current smoking about 1.6, BMI just above 1, age just below 1, income and exercise about 0.87, and sleep hours about 0.79. Current smoking and exercise have the widest intervals; exercise's, about 0.71 to 1.06, is the only one that crosses 1."
+#| fig-cap: 'Adjusted Odds Ratios for Frequent Mental Distress'
 term_names <- c(exerciseYes = "Exercise", age = "Age", sexFemale = "Female sex", bmi = "BMI",
                 sleep_hrs = "Sleep hours", income_cat = "Income category",
                 smokerCurrent = "Current smoker")
